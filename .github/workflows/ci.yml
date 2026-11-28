@@ -1,19 +1,11 @@
-name: CI
+name: Validate dumi-2291 ci
 
 env:
   NODE_OPTIONS: --max-old-space-size=6144
 
 on:
   push:
-    branches:
-      - master
-    paths-ignore:
-      - 'examples/**'
-  pull_request:
-    types:
-      - 'opened'
-      - 'synchronize'
-  workflow_dispatch:
+    branches: ['validate/dumi-2291']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
@@ -30,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: '1f4d141fe1a345f02751c1fc1093a6c747c69a24'
           fetch-depth: 0
 
       - name: Use Node.js ${{ matrix.node-version }}
